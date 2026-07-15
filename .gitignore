@@ -1,0 +1,9 @@
+target/
+.env
+uploads/
+.local/
+*.log
+.idea/
+*.iml
+.DS_Store
+__pycache__/
