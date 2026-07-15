@@ -1,0 +1,101 @@
+[
+  {
+    "module": 1,
+    "title": "Project foundation",
+    "issue": 1,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/1",
+    "branch": "feat/1-foundation",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 15\u201317, 2026"
+  },
+  {
+    "module": 2,
+    "title": "Authentication and ownership",
+    "issue": 2,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/2",
+    "branch": "feat/2-auth",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 17\u201319, 2026"
+  },
+  {
+    "module": 3,
+    "title": "Product management",
+    "issue": 3,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/3",
+    "branch": "feat/3-products",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 20\u201321, 2026"
+  },
+  {
+    "module": 4,
+    "title": "CSV uploads and import creation",
+    "issue": 4,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/4",
+    "branch": "feat/4-csv-upload",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 22\u201324, 2026"
+  },
+  {
+    "module": 5,
+    "title": "Background CSV processing",
+    "issue": 5,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/5",
+    "branch": "feat/5-csv-worker",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 25\u201328, 2026"
+  },
+  {
+    "module": 6,
+    "title": "Reliable execution and crash recovery",
+    "issue": 6,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/6",
+    "branch": "feat/6-recovery",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "July 29\u2013August 4, 2026"
+  },
+  {
+    "module": 7,
+    "title": "Monitoring, reports, and retries",
+    "issue": 7,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/7",
+    "branch": "feat/7-reports",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "August 5\u20137, 2026"
+  },
+  {
+    "module": 8,
+    "title": "Web interface",
+    "issue": 8,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/8",
+    "branch": "feat/8-web-ui",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "August 8\u201311, 2026"
+  },
+  {
+    "module": 9,
+    "title": "Verification and delivery",
+    "issue": 9,
+    "url": "https://github.com/saad-aboulhoda/impotflow/issues/9",
+    "branch": "feat/9-delivery",
+    "status": "Planned",
+    "pr": null,
+    "verification": "Pending",
+    "period": "August 12\u201314, 2026"
+  }
+]

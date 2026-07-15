@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: importflow
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/importflow}
+    username: ${DB_USER:importflow}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-init-sql: SET lock_timeout = '10s'; SET statement_timeout = '60s'
+  servlet:
+    multipart:
+      max-file-size: ${IMPORT_MAX_UPLOAD:100MB}
+      max-request-size: ${IMPORT_MAX_REQUEST:101MB}
+      file-size-threshold: 0
+  thymeleaf:
+    cache: true
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+importflow:
+  storage-directory: ${IMPORT_STORAGE:./uploads}
+  max-upload-bytes: ${IMPORT_MAX_UPLOAD_BYTES:104857600}
+  batch-size: ${IMPORT_BATCH_SIZE:500}
+  workers: ${IMPORT_WORKERS:2}
+  lease-duration: ${IMPORT_LEASE:30s}
+  max-attempts: ${IMPORT_MAX_ATTEMPTS:3}
+  poll-delay-ms: ${IMPORT_POLL_DELAY_MS:1000}
+  worker-enabled: ${IMPORT_WORKER_ENABLED:true}
