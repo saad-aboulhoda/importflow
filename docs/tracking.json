@@ -5,9 +5,9 @@
     "issue": 1,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/1",
     "branch": "feat/1-foundation",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Implemented; container check pending",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/10",
+    "verification": "2 PostgreSQL ITs passed; Docker pending",
     "period": "July 15\u201317, 2026"
   },
   {

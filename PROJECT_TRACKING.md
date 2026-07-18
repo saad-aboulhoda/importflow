@@ -4,7 +4,7 @@ Proposed historical plan: **July 15–August 14, 2026**. Implementation and veri
 
 | Module | Issue | Branch | Status | PR | Verification |
 |---|---|---|---|---|---|
-| 1 — Project foundation | [#1](https://github.com/saad-aboulhoda/impotflow/issues/1) | `feat/1-foundation` | Planned | — | Pending |
+| 1 — Project foundation | [#1](https://github.com/saad-aboulhoda/impotflow/issues/1) | `feat/1-foundation` | Implemented; container check pending | [PR](https://github.com/saad-aboulhoda/impotflow/pull/10) | 2 PostgreSQL ITs passed; Docker pending |
 | 2 — Authentication and ownership | [#2](https://github.com/saad-aboulhoda/impotflow/issues/2) | `feat/2-auth` | Planned | — | Pending |
 | 3 — Product management | [#3](https://github.com/saad-aboulhoda/impotflow/issues/3) | `feat/3-products` | Planned | — | Pending |
 | 4 — CSV uploads and import creation | [#4](https://github.com/saad-aboulhoda/impotflow/issues/4) | `feat/4-csv-upload` | Planned | — | Pending |

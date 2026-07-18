@@ -27,6 +27,8 @@ Integration tests start real PostgreSQL through Testcontainers and require Docke
 
 ## Structure
 
+Start with `SPRING_PROFILES_ACTIVE=dev` to seed local accounts: `alice / alice-local-only` and `bob / bob-local-only`. Override passwords with `DEV_ALICE_PASSWORD` and `DEV_BOB_PASSWORD` before first start. Existing hashes are never overwritten. Other profiles do not seed users. Browser authentication uses sessions and CSRF-protected forms; no registration endpoint is provided.
+
 One Spring Boot application, feature packages `auth`, `products`, `imports`, and `shared`. JDBC/explicit SQL handles persistence; Flyway owns the schema. PostgreSQL is also the durable queue. Uploaded input belongs outside static assets, on a shared persistent volume.
 
 ## Progress

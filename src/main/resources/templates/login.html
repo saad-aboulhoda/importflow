@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · ImportFlow</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="login"><h1>ImportFlow</h1><p>Reliable product CSV imports.</p>
+<p class="notice error" th:if="${param.error}">Invalid username or password.</p>
+<p class="notice" th:if="${param.logout}">You have signed out.</p>
+<form th:action="@{/login}" method="post">
+<label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button></form></main></body></html>
