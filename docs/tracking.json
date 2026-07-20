@@ -16,9 +16,9 @@
     "issue": 2,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/2",
     "branch": "feat/2-auth",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Session auth verified",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/11",
+    "verification": "5 ITs passed; ownership checks follow",
     "period": "July 17\u201319, 2026"
   },
   {
