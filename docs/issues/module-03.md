@@ -6,26 +6,26 @@ Deliver product management as a runnable, verified part of ImportFlow, a small b
 
 ## User stories
 
-- [ ] As a user, I can browse my imported products.
-- [ ] As a user, I can search products by SKU or name.
-- [ ] As a user, I can navigate paginated product results.
-- [ ] As a user, importing an existing SKU updates my product according to the defined rules.
+- [x] As a user, I can browse my imported products.
+- [x] As a user, I can search products by SKU or name.
+- [x] As a user, I can navigate paginated product results.
+- [x] As a user, importing an existing SKU updates my product according to the defined rules.
 
 ## Technical implementation tasks
 
-- [ ] Implement JdbcClient owner-scoped queries and bounded pages with optional SKU/name search.
-- [ ] Use NUMERIC(12,2), BigDecimal, nonnegative INTEGER stock, 100-character SKU and 255-character name.
-- [ ] Implement INSERT ON CONFLICT (user_id, sku) DO UPDATE for worker use; preserve created_at.
+- [x] Implement JdbcClient owner-scoped queries and bounded pages with optional SKU/name search.
+- [x] Use NUMERIC(12,2), BigDecimal, nonnegative INTEGER stock, 100-character SKU and 255-character name.
+- [x] Implement INSERT ON CONFLICT (user_id, sku) DO UPDATE for worker use; preserve created_at.
 
 ## Observable acceptance criteria
 
-- [ ] Product API excludes other owners and exposes stable ordered pages.
-- [ ] Repeated SKUs update an existing owner product; another user can have the same SKU.
-- [ ] Valid-record counters are documented separately from distinct product counts.
+- [x] Product API excludes other owners and exposes stable ordered pages.
+- [x] Repeated SKUs update an existing owner product; another user can have the same SKU.
+- [x] Valid-record counters are documented separately from distinct product counts.
 
 ## Required tests
 
-- [ ] PostgreSQL upsert, ownership, search and pagination/size validation tests.
+- [x] PostgreSQL upsert, ownership, search and pagination/size validation tests.
 
 ## Dependencies
 
