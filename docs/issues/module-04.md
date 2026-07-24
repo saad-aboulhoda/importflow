@@ -6,27 +6,27 @@ Deliver csv uploads and import creation as a runnable, verified part of ImportFl
 
 ## User stories
 
-- [ ] As a user, I can upload a product CSV file.
-- [ ] As a user, I receive a job ID and status URL after a successful upload.
+- [x] As a user, I can upload a product CSV file.
+- [x] As a user, I receive a job ID and status URL after a successful upload.
 - [ ] As a user, I receive clear feedback for an oversized or invalid upload.
 - [ ] As an operator, uploaded files persist across application restarts.
 
 ## Technical implementation tasks
 
-- [ ] Stream to a generated internal filename outside static content; enforce configured 100 MB cap.
-- [ ] Finish and flush immutable storage before inserting a PENDING job; delete file on insert failure.
-- [ ] Return 202 with ID, status URL and Location; reject empty files and document orphan-file window.
-- [ ] Do not expose storage keys or absolute paths; HTTP upload retries may create new jobs.
+- [x] Stream to a generated internal filename outside static content; enforce configured 100 MB cap.
+- [x] Finish and flush immutable storage before inserting a PENDING job; delete file on insert failure.
+- [x] Return 202 with ID, status URL and Location; reject empty files and document orphan-file window.
+- [x] Do not expose storage keys or absolute paths; HTTP upload retries may create new jobs.
 
 ## Observable acceptance criteria
 
-- [ ] Upload uses bounded memory and returns 202 only after file storage and database insertion.
+- [x] Upload uses bounded memory and returns 202 only after file storage and database insertion.
 - [ ] Over-limit upload returns 413; empty upload returns 400.
-- [ ] Missing job/foreign job returns 404 and uploaded files persist on the named volume.
+- [x] Missing job/foreign job returns 404 and uploaded files persist on the named volume.
 
 ## Required tests
 
-- [ ] Multipart API, storage size/empty/traversal handling, failed insert cleanup and ownership tests.
+- [x] Multipart API, storage size/empty/traversal handling, failed insert cleanup and ownership tests.
 
 ## Dependencies
 
