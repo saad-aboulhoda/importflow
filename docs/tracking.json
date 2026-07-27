@@ -38,9 +38,9 @@
     "issue": 4,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/4",
     "branch": "feat/4-csv-upload",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Verified locally",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/13",
+    "verification": "10 PostgreSQL ITs passed; volume restart pending",
     "period": "July 22\u201324, 2026"
   },
   {

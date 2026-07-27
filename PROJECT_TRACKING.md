@@ -7,7 +7,7 @@ Proposed historical plan: **July 15–August 14, 2026**. Implementation and veri
 | 1 — Project foundation | [#1](https://github.com/saad-aboulhoda/impotflow/issues/1) | `feat/1-foundation` | Implemented; container check pending | [PR](https://github.com/saad-aboulhoda/impotflow/pull/10) | 2 PostgreSQL ITs passed; Docker pending |
 | 2 — Authentication and ownership | [#2](https://github.com/saad-aboulhoda/impotflow/issues/2) | `feat/2-auth` | Session auth verified | [PR](https://github.com/saad-aboulhoda/impotflow/pull/11) | 5 ITs passed; ownership checks follow |
 | 3 — Product management | [#3](https://github.com/saad-aboulhoda/impotflow/issues/3) | `feat/3-products` | Verified | [PR](https://github.com/saad-aboulhoda/impotflow/pull/12) | 7 PostgreSQL ITs passed |
-| 4 — CSV uploads and import creation | [#4](https://github.com/saad-aboulhoda/impotflow/issues/4) | `feat/4-csv-upload` | Planned | — | Pending |
+| 4 — CSV uploads and import creation | [#4](https://github.com/saad-aboulhoda/impotflow/issues/4) | `feat/4-csv-upload` | Verified locally | [PR](https://github.com/saad-aboulhoda/impotflow/pull/13) | 10 PostgreSQL ITs passed; volume restart pending |
 | 5 — Background CSV processing | [#5](https://github.com/saad-aboulhoda/impotflow/issues/5) | `feat/5-csv-worker` | Planned | — | Pending |
 | 6 — Reliable execution and crash recovery | [#6](https://github.com/saad-aboulhoda/impotflow/issues/6) | `feat/6-recovery` | Planned | — | Pending |
 | 7 — Monitoring, reports, and retries | [#7](https://github.com/saad-aboulhoda/impotflow/issues/7) | `feat/7-reports` | Planned | — | Pending |
