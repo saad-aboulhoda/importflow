@@ -6,27 +6,27 @@ Deliver background csv processing as a runnable, verified part of ImportFlow, a 
 
 ## User stories
 
-- [ ] As a user, my import runs in the background.
-- [ ] As a user, valid records are imported while invalid values are recorded.
-- [ ] As a user, I can see processed, valid, and invalid record counts.
-- [ ] As an operator, large files are processed in bounded batches without loading the entire file into memory.
+- [x] As a user, my import runs in the background.
+- [x] As a user, valid records are imported while invalid values are recorded.
+- [x] As a user, I can see processed, valid, and invalid record counts.
+- [x] As an operator, large files are processed in bounded batches without loading the entire file into memory.
 
 ## Technical implementation tasks
 
-- [ ] Parse strict UTF-8/BOM with Apache Commons CSV, quoted commas/newlines and required unique headers.
-- [ ] Validate nonempty trimmed fields, lengths, decimal price precision/range and INTEGER stock range.
-- [ ] Commit product writes, unique job/record errors, counters and logical checkpoints in one batch transaction.
-- [ ] Use configurable 500-record batches and a bounded worker pool; no transaction while scanning/parsing a file.
+- [x] Parse strict UTF-8/BOM with Apache Commons CSV, quoted commas/newlines and required unique headers.
+- [x] Validate nonempty trimmed fields, lengths, decimal price precision/range and INTEGER stock range.
+- [x] Commit product writes, unique job/record errors, counters and logical checkpoints in one batch transaction.
+- [x] Use configurable 500-record batches and a bounded worker pool; no transaction while scanning/parsing a file.
 
 ## Observable acceptance criteria
 
-- [ ] Invalid values reject one logical record and processing continues; missing headers/malformed CSV fail clearly.
-- [ ] End of input produces COMPLETED including files with rejected rows and a final partial batch.
-- [ ] Last valid duplicate SKU wins; counters describe records rather than distinct products.
+- [x] Invalid values reject one logical record and processing continues; missing headers/malformed CSV fail clearly.
+- [x] End of input produces COMPLETED including files with rejected rows and a final partial batch.
+- [x] Last valid duplicate SKU wins; counters describe records rather than distinct products.
 
 ## Required tests
 
-- [ ] Valid/invalid CSV, header/malformed structure, BOM, quoted commas/newlines, duplicate SKU, final partial batch and rollback tests.
+- [x] Valid/invalid CSV, header/malformed structure, BOM, quoted commas/newlines, duplicate SKU, final partial batch and rollback tests.
 
 ## Dependencies
 
