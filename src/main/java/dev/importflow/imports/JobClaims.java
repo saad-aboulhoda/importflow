@@ -34,6 +34,29 @@ public class JobClaims {
             return Optional.of(new Claim(job.id(), token, job.userId(), job.storageKey(), job.lastRecord()));
         });
     }
+    public int recoverExpired() {
+        return transactions.execute(tx -> {
+            // Bound each recovery transaction, and skip a job whose current batch still holds its lock.
+            var expired = jdbc.sql("""
+                    SELECT * FROM import_jobs WHERE status='RUNNING' AND lease_expires_at <= clock_timestamp()
+                    ORDER BY lease_expires_at,id LIMIT 100 FOR UPDATE SKIP LOCKED
+                    """).query(jobs.mapper()).list();
+            for (ImportJob job : expired) {
+                boolean retry = job.attemptCount() < settings.maxAttempts();
+                jdbc.sql("""
+                        UPDATE import_jobs SET status=:status,claim_token=NULL,lease_expires_at=NULL,failure_summary=:reason,
+                        updated_at=clock_timestamp(),completed_at=CASE WHEN :retry THEN NULL ELSE clock_timestamp() END
+                        WHERE id=:id
+                        """).param("id", job.id()).param("status", retry ? "PENDING" : "FAILED").param("retry", retry)
+                        .param("reason", retry ? "Worker lease expired; waiting to resume committed progress"
+                                : "Worker lease expired; maximum processing attempts exhausted").update();
+            }
+            return expired.size();
+        });
+    }
+    public void renew(Claim claim) {
+        transactions.executeWithoutResult(tx -> { lockAuthorized(claim); extendLocked(claim); });
+    }
     /** Must be called inside the write transaction; the row lock is held until every effect commits. */
     ImportJob lockAuthorized(Claim claim) {
         if (!TransactionSynchronizationManager.isActualTransactionActive()) { throw new IllegalStateException("Claim validation requires a transaction"); }
