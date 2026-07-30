@@ -25,6 +25,8 @@ public class ImportWorker {
     }
     @Scheduled(fixedDelayString="${importflow.poll-delay-ms:1000}", initialDelayString="${importflow.poll-delay-ms:1000}")
     public void poll() {
+        try { claims.recoverExpired(); }
+        catch (Exception e) { log.error("Could not recover expired import claims", e); return; }
         for (int i = 0; i < settings.workers(); i++) {
             try {
                 pool.execute(() -> {
