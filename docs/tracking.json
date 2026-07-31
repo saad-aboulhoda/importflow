@@ -49,9 +49,9 @@
     "issue": 5,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/5",
     "branch": "feat/5-csv-worker",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Verified",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/14",
+    "verification": "14 unit + 16 PostgreSQL ITs passed across milestone runs",
     "period": "July 25\u201328, 2026"
   },
   {

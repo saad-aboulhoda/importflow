@@ -19,12 +19,19 @@ public class ImportProcessor {
         this.storage = storage; this.settings = settings; this.validator = validator; this.batches = batches; this.claims = claims;
     }
     public void process(Claim claim) {
+        long heartbeatAt = System.nanoTime();
+        long heartbeatInterval = settings.leaseDuration().toNanos() / 3;
         try (var input = new CsvInput(storage.resolve(claim.storageKey()))) {
             long checkpoint = claim.lastRecord(), lastSeen = 0;
             var batch = new ArrayList<ProcessedRecord>(settings.batchSize());
             org.apache.commons.csv.CSVRecord record;
             while ((record = input.next()) != null) {
                 if (Thread.currentThread().isInterrupted()) { return; }
+                if (System.nanoTime() - heartbeatAt >= heartbeatInterval) {
+                    // This runs while skipping committed records too: a long rescan must renew its claim.
+                    claims.renew(claim);
+                    heartbeatAt = System.nanoTime();
+                }
                 lastSeen = record.getRecordNumber();
                 if (lastSeen <= checkpoint) { continue; }
                 batch.add(validator.validate(record));
@@ -32,6 +39,7 @@ public class ImportProcessor {
                     batches.commit(claim, checkpoint, batch);
                     checkpoint = batch.getLast().number();
                     batch.clear();
+                    heartbeatAt = System.nanoTime();
                 }
             }
             if (lastSeen < checkpoint) { throw new ImportFailure("Input ended before the last committed logical record"); }
