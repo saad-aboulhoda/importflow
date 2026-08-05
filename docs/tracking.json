@@ -60,9 +60,9 @@
     "issue": 6,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/6",
     "branch": "feat/6-recovery",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Verified",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/15",
+    "verification": "14 unit + 23 PostgreSQL ITs passed",
     "period": "July 29\u2013August 4, 2026"
   },
   {
