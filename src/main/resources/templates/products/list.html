@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products · ImportFlow</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main><h1>Your products</h1>
+<form class="search" th:action="@{/products}" method="get"><label for="q">Search SKU or name</label><input id="q" name="q" maxlength="255" th:value="${search}"><button>Search</button></form>
+<p th:text="|${page.totalElements} matching products|"></p>
+<div class="table-scroll"><table><thead><tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th><th>Last updated</th></tr></thead>
+<tbody><tr th:each="product : ${page.items}"><td th:text="${product.sku}"></td><td class="preserve" th:text="${product.name}"></td><td th:text="${product.price}"></td><td th:text="${product.stock}"></td><td th:text="${product.updatedAt}"></td></tr>
+<tr th:if="${#lists.isEmpty(page.items)}"><td colspan="5">No matching products. Import a CSV to add products.</td></tr></tbody></table></div>
+<div class="pagination"><a th:if="${page.page > 0}" th:href="@{/products(page=${page.page - 1},size=${page.size},q=${search})}">Previous</a>
+<span th:text="|Page ${page.page + 1}|"></span><a th:if="${page.hasNext}" th:href="@{/products(page=${page.page + 1},size=${page.size},q=${search})}">Next</a></div>
+</main></body></html>

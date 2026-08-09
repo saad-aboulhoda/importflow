@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><body>
+<header th:fragment="nav"><nav aria-label="Main navigation">
+<a class="brand" th:href="@{/imports}">ImportFlow</a><a th:href="@{/imports}">Imports</a><a th:href="@{/products}">Products</a>
+<span class="account" th:text="${viewerUsername}">User</span>
+<form th:action="@{/logout}" method="post"><button class="secondary">Sign out</button></form>
+</nav></header>
+</body></html>

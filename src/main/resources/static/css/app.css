@@ -1,0 +1,37 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #202b3a; background: #f5f7fa; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #fff; border-bottom: 1px solid #dbe1e8; }
+nav { max-width: 1150px; margin: auto; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+a { color: #1655a5; text-underline-offset: .18em; }
+.brand { font-weight: 750; text-decoration: none; font-size: 1.2rem; }
+.account { margin-left: auto; color: #56647a; }
+main { max-width: 1150px; margin: 2rem auto; padding: 0 1.5rem 3rem; }
+h1 { margin-bottom: .4rem; }
+h2 { font-size: 1.2rem; }
+.login { max-width: 440px; background: #fff; border: 1px solid #dbe1e8; border-radius: 8px; padding: 2rem; margin-top: 10vh; }
+.card { background: #fff; border: 1px solid #dbe1e8; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+label { display: block; font-weight: 600; margin-top: .7rem; }
+input { font: inherit; padding: .65rem; border: 1px solid #9eacbf; border-radius: 4px; max-width: 100%; margin: .4rem 0 .8rem; }
+.login input { width: 100%; }
+button { font: inherit; cursor: pointer; background: #175ab0; color: white; padding: .6rem 1rem; border: 1px solid #175ab0; border-radius: 4px; }
+button:hover { background: #10488f; }
+button.secondary { color: #25415f; background: #fff; border-color: #a8b6c9; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e3a82f; outline-offset: 3px; }
+.muted, small { color: #56647a; }
+small { display: block; overflow-wrap: anywhere; }
+.notice { background: #e9f2ff; border-left: 4px solid #175ab0; padding: .8rem 1rem; }
+.notice.error { background: #fff0ed; border-color: #ad2618; }
+.danger { color: #ad2618; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { border-bottom: 1px solid #dbe1e8; text-align: left; padding: .85rem; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #edf1f6; white-space: nowrap; }
+.pagination { display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin: 1.5rem 0; }
+.counters { display: flex; gap: 3rem; flex-wrap: wrap; }
+.counters strong { font-size: 2rem; display: block; }
+.counters span { color: #56647a; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.5rem; }
+dt { font-weight: 600; } dd { margin: 0; overflow-wrap: anywhere; }
+.preserve { white-space: pre-wrap; }
+@media (max-width: 600px) { nav { gap: .8rem; } .account { margin-left: 0; } .counters { gap: 1.2rem; } main { padding: 0 1rem 2rem; } }

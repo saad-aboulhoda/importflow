@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Import details · ImportFlow</title><link rel="stylesheet" th:href="@{/css/app.css}"><script th:src="@{/js/import.js}" defer></script></head>
+<body><header th:replace="~{fragments :: nav}"></header><main id="job" th:attr="data-id=${job.id},data-status=${job.status}">
+<a th:href="@{/imports}">← Import history</a><h1 th:text="${job.originalFilename}">Import</h1><p class="muted" th:text="${job.id}"></p>
+<p class="notice" th:if="${notice}" th:text="${notice}"></p><p class="notice error" role="alert" th:if="${error}" th:text="${error}"></p>
+<section class="card" aria-live="polite"><h2>Status: <span data-field="status" th:text="${job.status}"></span></h2>
+<div class="counters"><p><strong data-field="processedCount" th:text="${job.processedCount}"></strong><span>records processed</span></p>
+<p><strong data-field="validCount" th:text="${job.validCount}"></strong><span>valid records</span></p>
+<p><strong class="danger" data-field="invalidCount" th:text="${job.invalidCount}"></strong><span>rejected records</span></p></div>
+<p>Last committed record: <span data-field="lastRecord" th:text="${job.lastRecord}"></span> · Attempt <span data-field="attemptCount" th:text="${job.attemptCount}"></span></p>
+<p class="notice error" id="failure" th:hidden="${job.failureSummary == null}" data-field="failureSummary" th:text="${job.failureSummary}"></p>
+<p id="poll-message" class="muted" th:text="${job.status == 'RUNNING' or job.status == 'PENDING'} ? 'Status refreshes automatically. Total record count is not known yet.' : 'Processing has stopped. Counts show committed records.'"></p>
+<form th:if="${job.retryEligible}" th:action="@{/imports/{id}/retry(id=${job.id})}" method="post"><button type="submit">Retry from checkpoint</button></form>
+<p class="muted" th:if="${job.status == 'FAILED' and !job.retryEligible}">Maximum attempts exhausted. This job cannot be retried.</p>
+</section>
+<dl><dt>Created</dt><dd th:text="${job.createdAt}"></dd><dt>First started</dt><dd th:text="${job.startedAt ?: 'Not started'}"></dd>
+<dt>Updated</dt><dd data-field="updatedAt" th:text="${job.updatedAt}"></dd><dt>Finished</dt><dd th:text="${job.completedAt ?: 'In progress'}"></dd></dl>
+<h2>Rejected records <span class="danger" data-field="invalidCount" th:text="${job.invalidCount}"></span></h2>
+<p><a th:href="@{/api/imports/{id}/errors.csv(id=${job.id})}">Download rejected-row CSV report</a></p>
+<div class="table-scroll"><table><thead><tr><th>Logical record</th><th>SKU excerpt</th><th>Validation errors</th></tr></thead><tbody>
+<tr th:each="item : ${errors.items}"><td th:text="${item.recordNumber}"></td><td th:text="${item.sku}"></td><td th:text="${item.message}"></td></tr>
+<tr th:if="${#lists.isEmpty(errors.items)}"><td colspan="3">No committed row rejections to show.</td></tr></tbody></table></div>
+<div class="pagination"><a th:if="${errors.page > 0}" th:href="@{/imports/{id}(id=${job.id},page=${errors.page - 1})}">Previous</a><span th:text="|Page ${errors.page + 1}|"></span><a th:if="${errors.hasNext}" th:href="@{/imports/{id}(id=${job.id},page=${errors.page + 1})}">Next</a></div>
+<p class="muted">Earlier batches remain committed after a later failure. Valid-record counts can exceed distinct products because a SKU can occur more than once.</p>
+</main></body></html>
