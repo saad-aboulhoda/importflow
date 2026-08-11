@@ -48,13 +48,13 @@ Uploads stream to generated names on persistent storage, are flushed and renamed
 Product semantics: products belong to a user, and `(user_id, sku)` is unique. Valid CSV records insert or update products; the last valid occurrence of a SKU in a file wins. Concurrent imports touching one SKU use the last committed update. Valid records processed are not the number of distinct products created. SKU/name limits are 100/255 Unicode characters; prices use `BigDecimal` and `NUMERIC(12,2)` (0–9999999999.99); stock is 0–2147483647. `GET /api/products?q=keyboard&page=0&size=20` searches SKU/name; pages start at zero and size is 1–100.
 
 - [ ] Foundation: Wrapper, PostgreSQL schema, health and packaging.
-- [ ] Session authentication and owner isolation.
-- [ ] Product upserts, filtering and pagination.
-- [ ] Streaming upload and durable job creation.
-- [ ] CSV validation, background batches and checkpoints.
-- [ ] Claims, leases, bounded retries and recovery.
-- [ ] Monitoring, reports and retry APIs.
-- [ ] Thymeleaf interface and status polling.
+- [x] Session authentication and owner isolation.
+- [x] Product upserts, filtering and pagination.
+- [x] Streaming upload and durable job creation.
+- [x] CSV validation, background batches and checkpoints.
+- [x] Claims, leases, bounded retries and recovery.
+- [x] Monitoring, reports and retry APIs.
+- [x] Thymeleaf interface and status polling.
 - [ ] Integration suite, CI, generator and recovery documentation.
 
 See [PROJECT_TRACKING.md](PROJECT_TRACKING.md) and [module issues](docs/issues/) for the historical July 15–August 14, 2026 plan and actual verification evidence. Git dates use that historical window at the user's explicit request; they do not represent actual test execution dates.
