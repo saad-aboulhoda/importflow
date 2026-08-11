@@ -71,9 +71,9 @@
     "issue": 7,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/7",
     "branch": "feat/7-reports",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Verified",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/16",
+    "verification": "14 unit + 27 PostgreSQL ITs passed",
     "period": "August 5\u20137, 2026"
   },
   {

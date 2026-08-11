@@ -9,13 +9,13 @@ Deliver authentication and ownership as a runnable, verified part of ImportFlow,
 - [x] As a user, I can sign in and sign out.
 - [x] As a user, my password is stored using secure password hashing.
 - [x] As a user, I can access only my own products, imports, and reports.
-- [ ] As a developer, I can use development-only seeded accounts for local testing.
+- [x] As a developer, I can use development-only seeded accounts for local testing.
 
 ## Technical implementation tasks
 
 - [x] Implement session authentication, BCrypt passwords and database-backed UserDetailsService.
 - [x] Keep CSRF enabled, return JSON 401/403 for API calls, and use a custom login page.
-- [ ] Seed alice/bob only under the explicit dev profile, without resetting existing passwords.
+- [x] Seed alice/bob only under the explicit dev profile, without resetting existing passwords.
 - [x] Resolve the current user from a trusted principal; filter all resources by owner as later modules add them.
 
 ## Observable acceptance criteria
