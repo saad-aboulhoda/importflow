@@ -6,27 +6,27 @@ Deliver web interface as a runnable, verified part of ImportFlow, a small backen
 
 ## User stories
 
-- [ ] As a user, I can upload files through a simple web page.
-- [ ] As a user, I can monitor import progress without manually refreshing.
-- [ ] As a user, I can browse products and download error reports.
-- [ ] As a user, I can retry eligible failed imports from their details page.
+- [x] As a user, I can upload files through a simple web page.
+- [x] As a user, I can monitor import progress without manually refreshing.
+- [x] As a user, I can browse products and download error reports.
+- [x] As a user, I can retry eligible failed imports from their details page.
 
 ## Technical implementation tasks
 
-- [ ] Use Thymeleaf and simple responsive CSS, with no separate frontend build.
-- [ ] Build login, history/upload, import details, rejected rows and searchable product pages.
-- [ ] Include CSRF in upload/retry/logout; poll only active jobs and stop on terminal state.
-- [ ] Display rejection counts prominently and show processed counts without estimated percentages.
+- [x] Use Thymeleaf and simple responsive CSS, with no separate frontend build.
+- [x] Build login, history/upload, import details, rejected rows and searchable product pages.
+- [x] Include CSRF in upload/retry/logout; poll only active jobs and stop on terminal state.
+- [x] Display rejection counts prominently and show processed counts without estimated percentages.
 
 ## Observable acceptance criteria
 
-- [ ] A signed-in user can upload, observe completion, browse products and download errors.
-- [ ] Retry appears only when eligible; API conflicts still enforce server-side transitions.
-- [ ] Browser routes respect ownership and escape uploaded/user-generated text.
+- [x] A signed-in user can upload, observe completion, browse products and download errors.
+- [x] Retry appears only when eligible; API conflicts still enforce server-side transitions.
+- [x] Browser routes respect ownership and escape uploaded/user-generated text.
 
 ## Required tests
 
-- [ ] MockMvc template rendering, CSRF upload/retry, owner checks and browser smoke flow.
+- [x] MockMvc template rendering, CSRF upload/retry, owner checks and browser smoke flow.
 
 ## Dependencies
 
