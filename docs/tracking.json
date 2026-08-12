@@ -82,9 +82,9 @@
     "issue": 8,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/8",
     "branch": "feat/8-web-ui",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Verified",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/17",
+    "verification": "Web ITs and live Edge workflow passed",
     "period": "August 8\u201311, 2026"
   },
   {
