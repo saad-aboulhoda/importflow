@@ -79,4 +79,19 @@ class CsvImportIT extends PostgresIntegrationTest {
         assertThat(jobs.findOwned(owner,id).status()).isEqualTo("FAILED");
         assertThat(jobs.findOwned(owner,id).failureSummary()).isEqualTo("Input file could not be read as UTF-8 CSV");
     }
+    @Test void duplicateSkusWithinOneBatchCountAllValidRecordsAndKeepTheLastValidValue() {
+        long owner = owner();
+        var job = process(owner,"sku,name,price,stock\nA,First,1,1\nA,Second,2,2\nA,Rejected,1.111,1\n");
+        assertThat(job.status()).isEqualTo("COMPLETED"); assertThat(job.validCount()).isEqualTo(2); assertThat(job.invalidCount()).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM products",Integer.class)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT name FROM products WHERE sku='A'",String.class)).isEqualTo("Second");
+    }
+    @Test void invalidUtf8IsAJobFailureRatherThanSilentlyReplacingCharacters() {
+        long owner = owner();
+        UUID id = uploads.upload(owner,new MockMultipartFile("file","bad-utf8.csv","text/csv",new byte[]{(byte)0xC3,0x28}));
+        processor.process(claims.claimNext().orElseThrow());
+        var job = jobs.findOwned(owner,id);
+        assertThat(job.status()).isEqualTo("FAILED"); assertThat(job.failureSummary()).contains("UTF-8");
+        assertThat(job.lastRecord()).isZero();
+    }
 }

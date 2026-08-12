@@ -56,4 +56,19 @@ class UploadsIT extends PostgresIntegrationTest {
         mvc.perform(multipart("/api/imports").file(new MockMultipartFile("file", new byte[0])).with(user(account("alice"))).with(csrf()))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
     }
+    @Test void oversizedHttpUploadReturns413AndRepeatedRequestsCreateSeparateJobs() throws Exception {
+        var alice = account("alice");
+        var oversized = new MockMultipartFile("file","large.csv","text/csv",new byte[]{1}) {
+            @Override public long getSize() { return 104857601L; }
+        };
+        mvc.perform(multipart("/api/imports").file(oversized).with(user(alice)).with(csrf()))
+                .andExpect(status().isPayloadTooLarge()).andExpect(jsonPath("$.code").value("UPLOAD_TOO_LARGE"));
+        var file = new MockMultipartFile("file","products.csv","text/csv","sku,name,price,stock\nA,One,1,1\n".getBytes());
+        String first = mvc.perform(multipart("/api/imports").file(file).with(user(alice)).with(csrf()))
+                .andExpect(status().isAccepted()).andReturn().getResponse().getHeader("Location");
+        String second = mvc.perform(multipart("/api/imports").file(file).with(user(alice)).with(csrf()))
+                .andExpect(status().isAccepted()).andReturn().getResponse().getHeader("Location");
+        assertThat(first).isNotEqualTo(second);
+        assertThat(jobs.findOwned(alice.id(),0,20).totalElements()).isEqualTo(2);
+    }
 }
