@@ -31,12 +31,18 @@ jobs:
           cp .env.example .env
           docker compose up --build -d --wait --wait-timeout 180
           curl --fail http://localhost:8080/actuator/health
-      - name: Verify session login, CSRF upload and background import over HTTP
+      - name: Verify login, CSRF imports, counters, reports and ownership over HTTP
         env:
           IMPORTFLOW_PASSWORD: alice-local-only
         run: |
-          python3 scripts/import_client.py upload samples/valid.csv --wait --timeout 60
-          python3 scripts/import_client.py upload samples/invalid-values.csv --wait --timeout 60
+          python3 scripts/http_smoke.py
+      - name: Verify database and input files survive an application restart
+        env:
+          IMPORTFLOW_PASSWORD: alice-local-only
+        run: |
+          docker compose restart app
+          docker compose up -d --wait --wait-timeout 120 app
+          python3 scripts/http_smoke.py --verify-after-restart
       - name: Container diagnostics
         if: failure()
         run: docker compose logs --no-color
