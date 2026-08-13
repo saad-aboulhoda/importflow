@@ -7,7 +7,7 @@ Deliver project foundation as a runnable, verified part of ImportFlow, a small b
 ## User stories
 
 - [x] As a developer, I can build the application using the Maven Wrapper.
-- [ ] As a developer, I can start PostgreSQL and the application using Docker Compose.
+- [x] As a developer, I can start PostgreSQL and the application using Docker Compose.
 - [x] As a developer, database migrations initialize the required schema.
 - [x] As an operator, I can check application health.
 
@@ -15,7 +15,7 @@ Deliver project foundation as a runnable, verified part of ImportFlow, a small b
 
 - [x] Configure Java 21, stable Spring Boot, Maven Wrapper, JDBC, Flyway, validation, security, Thymeleaf and Actuator.
 - [x] Create users, products, import_jobs and import_errors with constraints and query indexes.
-- [ ] Provide Dockerfile, Compose health checks, persistent PostgreSQL/upload volumes and .env.example.
+- [x] Provide Dockerfile, Compose health checks, persistent PostgreSQL/upload volumes and .env.example.
 
 ## Observable acceptance criteria
 
