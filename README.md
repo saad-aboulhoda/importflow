@@ -175,7 +175,9 @@ Transactions do not remain open while parsing an entire file. Memory holds one p
 - [x] Monitoring, rejection reports and safe retry APIs.
 - [x] Thymeleaf pages and live browser workflow.
 - [x] Integration suite, sample files, generator and reproducible recovery/benchmark procedures.
-- [ ] Finish delivery PR and confirm the expanded container-restart CI check; module stack awaits review.
+- [x] Nine module issues/PRs published; Docker/Testcontainers and container-restart CI passed.
+
+Next: review the nine dependent PRs in module order, beginning with [#10](https://github.com/saad-aboulhoda/impotflow/pull/10) and ending with [#18](https://github.com/saad-aboulhoda/impotflow/pull/18), then integrate into `main`.
 
 [PROJECT_TRACKING.md](PROJECT_TRACKING.md) contains each module's completed/remaining checklist links, branch, PR and verification. Git author/committer dates use the user's requested historical planning window; implementation, test execution and GitHub creation dates remain documented as actual.
 

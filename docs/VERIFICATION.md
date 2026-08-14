@@ -28,7 +28,7 @@ Expected failure fixtures were exercised: invalid UTF-8, missing/duplicate heade
 
 The [first actual CI run](https://github.com/saad-aboulhoda/impotflow/actions/runs/40509058235) **passed on October 27, 2026**, at commit `72703f1`. It ran Maven verification against **PostgreSQL 17.6 through Testcontainers**, generator tests, Compose validation, a Docker build/start/health check, and session/CSRF uploads through the packaged container. Test reports were uploaded as CI artifacts.
 
-The final workflow additionally asserts HTTP counters, product upserts, rejection report contents and ownership. It restarts the app container, rechecks persisted jobs/products/reports, and retries a failed job from its original stored input to verify file-volume persistence. Those additional steps are recorded only after an actual successful run.
+The [expanded PR CI run](https://github.com/saad-aboulhoda/impotflow/actions/runs/40510324721) **passed on October 27, 2026**, at commit `51b2ab3`. In addition to the 14 unit tests, 34 PostgreSQL integration tests and two generator tests, it passed HTTP assertions for committed counters, product upserts, rejection report contents and ownership. It restarted the app container, rechecked persisted jobs/products/reports, and retried a failed job from its original stored input, receiving the original header-validation failure on attempt 2. This verifies that both database state and readable uploaded input survive the container restart.
 
 ## Benchmarks
 
