@@ -36,4 +36,16 @@ class AuthIT extends PostgresIntegrationTest {
         mvc.perform(post("/api/imports")).andExpect(status().isForbidden()).andExpect(jsonPath("$.status").value(403));
         mvc.perform(get("/login")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("_csrf")));
     }
+    @Test void developmentSeedIsIdempotentAndDoesNotResetExistingPasswords() throws Exception {
+        var environment = new org.springframework.mock.env.MockEnvironment()
+                .withProperty("DEV_ALICE_PASSWORD","first-alice-password").withProperty("DEV_BOB_PASSWORD","first-bob-password");
+        var seed = new DevelopmentAccounts(org.springframework.jdbc.core.simple.JdbcClient.create(jdbc),encoder,environment);
+        seed.run(new org.springframework.boot.DefaultApplicationArguments());
+        String original = jdbc.queryForObject("SELECT password_hash FROM users WHERE username='alice'",String.class);
+        environment.setProperty("DEV_ALICE_PASSWORD","replacement-password");
+        seed.run(new org.springframework.boot.DefaultApplicationArguments());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users",Integer.class)).isEqualTo(2);
+        assertThat(jdbc.queryForObject("SELECT password_hash FROM users WHERE username='alice'",String.class)).isEqualTo(original);
+        assertThat(encoder.matches("first-alice-password",original)).isTrue();
+    }
 }

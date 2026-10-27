@@ -83,4 +83,15 @@ class ReportsAndRetriesIT extends PostgresIntegrationTest {
         mvc.perform(get("/api/imports/not-a-uuid").with(user(alice))).andExpect(status().isBadRequest());
         mvc.perform(get("/api/imports/"+UUID.randomUUID()).with(user(alice))).andExpect(status().isNotFound());
     }
+    @Test void largeReportsCrossKeysetChunkBoundariesWithoutMissingOrDuplicatingRecords() throws Exception {
+        var alice = account("alice"); UUID id = upload(alice);
+        jdbc.update("INSERT INTO import_errors(job_id,record_number,sku_excerpt,message) SELECT ?, n, 'SKU-' || n, 'invalid price' FROM generate_series(1,1001) n",id);
+        var response = mvc.perform(get("/api/imports/"+id+"/errors.csv").with(user(alice))).andExpect(status().isOk()).andReturn();
+        try (var csv = CSVFormat.RFC4180.builder().setHeader().setSkipHeaderRecord(true).get().parse(new StringReader(response.getResponse().getContentAsString(StandardCharsets.UTF_8)))) {
+            var records = csv.getRecords(); assertThat(records).hasSize(1001);
+            assertThat(records.getFirst().get("record_number")).isEqualTo("1");
+            assertThat(records.getLast().get("record_number")).isEqualTo("1001");
+            assertThat(records.stream().map(row -> row.get("record_number")).distinct().count()).isEqualTo(1001);
+        }
+    }
 }

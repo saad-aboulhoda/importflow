@@ -5,9 +5,9 @@
     "issue": 1,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/1",
     "branch": "feat/1-foundation",
-    "status": "Implemented; container check pending",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/10",
-    "verification": "2 PostgreSQL ITs passed; Docker pending",
+    "verification": "Flyway/health tests; Testcontainers PG17.6 and Compose build/start passed in CI",
     "period": "July 15\u201317, 2026"
   },
   {
@@ -16,9 +16,9 @@
     "issue": 2,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/2",
     "branch": "feat/2-auth",
-    "status": "Session auth verified",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/11",
-    "verification": "5 ITs passed; ownership checks follow",
+    "verification": "BCrypt/session/CSRF/seed-idempotency and owner-denial tests; live Alice/Bob logins",
     "period": "July 17\u201319, 2026"
   },
   {
@@ -27,9 +27,9 @@
     "issue": 3,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/3",
     "branch": "feat/3-products",
-    "status": "Verified",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/12",
-    "verification": "7 PostgreSQL ITs passed",
+    "verification": "Owner-scoped upsert/search/page tests and packaged HTTP assertions passed",
     "period": "July 20\u201321, 2026"
   },
   {
@@ -38,9 +38,9 @@
     "issue": 4,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/4",
     "branch": "feat/4-csv-upload",
-    "status": "Verified locally",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/13",
-    "verification": "10 PostgreSQL ITs passed; volume restart pending",
+    "verification": "Upload/413/cleanup/ownership tests and persisted input re-read after container restart passed",
     "period": "July 22\u201324, 2026"
   },
   {
@@ -49,9 +49,9 @@
     "issue": 5,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/5",
     "branch": "feat/5-csv-worker",
-    "status": "Verified",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/14",
-    "verification": "14 unit + 16 PostgreSQL ITs passed across milestone runs",
+    "verification": "14 validation unit tests, 8 CSV ITs and packaged background HTTP imports passed",
     "period": "July 25\u201328, 2026"
   },
   {
@@ -60,9 +60,9 @@
     "issue": 6,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/6",
     "branch": "feat/6-recovery",
-    "status": "Verified",
+    "status": "Implemented and verified; PR open",
     "pr": "https://github.com/saad-aboulhoda/impotflow/pull/15",
-    "verification": "14 unit + 23 PostgreSQL ITs passed",
+    "verification": "7 deterministic recovery ITs; actual 50,000-record crash proof passed",
     "period": "July 29\u2013August 4, 2026"
   },
   {
@@ -71,9 +71,9 @@
     "issue": 7,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/7",
     "branch": "feat/7-reports",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Implemented and verified; PR open",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/16",
+    "verification": "5 report/retry ITs, 1,001-error export and packaged report checks passed",
     "period": "August 5\u20137, 2026"
   },
   {
@@ -82,9 +82,9 @@
     "issue": 8,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/8",
     "branch": "feat/8-web-ui",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Implemented and verified; PR open",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/17",
+    "verification": "2 Thymeleaf ITs and live Edge workflow passed",
     "period": "August 8\u201311, 2026"
   },
   {
@@ -93,9 +93,9 @@
     "issue": 9,
     "url": "https://github.com/saad-aboulhoda/impotflow/issues/9",
     "branch": "feat/9-delivery",
-    "status": "Planned",
-    "pr": null,
-    "verification": "Pending",
+    "status": "Implemented and verified; PR open",
+    "pr": "https://github.com/saad-aboulhoda/impotflow/pull/18",
+    "verification": "14 unit + 34 PostgreSQL ITs + 2 generator tests; expanded Docker/restart CI passed",
     "period": "August 12\u201314, 2026"
   }
 ]
