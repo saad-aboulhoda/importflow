@@ -1,0 +1,71 @@
+{
+  "verifiedAt": "2026-10-27T12:47:27.448528+00:00",
+  "environment": "Windows, Temurin Java 21.0.12.1, PostgreSQL 16.14, one worker, batch 500, lease 5s; packaged JAR",
+  "dataset": {
+    "rows": 50000,
+    "bytes": 2482229,
+    "invalidEvery": 100,
+    "bom": true,
+    "quotedCommasAndNewlines": true
+  },
+  "observedBeforeKill": {
+    "id": "25632c83-1914-41ef-af2d-6d72f73c4fd8",
+    "originalFilename": "crash.csv",
+    "status": "RUNNING",
+    "lastRecord": 500,
+    "processedCount": 500,
+    "validCount": 495,
+    "invalidCount": 5,
+    "attemptCount": 1,
+    "leaseExpiresAt": "2026-10-27T12:47:12.055459Z",
+    "failureSummary": null,
+    "createdAt": "2026-10-27T12:47:06.449641Z",
+    "startedAt": "2026-10-27T12:47:06.878170Z",
+    "updatedAt": "2026-10-27T12:47:07.055460Z",
+    "completedAt": null,
+    "retryEligible": false
+  },
+  "databaseAfterKill": {
+    "job": {
+      "status": "RUNNING",
+      "last_record": 1000,
+      "processed_count": 1000,
+      "valid_count": 990,
+      "invalid_count": 10,
+      "attempt_count": 1
+    },
+    "products": 990,
+    "errors": 10,
+    "distinctErrorRecords": 10
+  },
+  "final": {
+    "job": {
+      "status": "COMPLETED",
+      "last_record": 50000,
+      "processed_count": 50000,
+      "valid_count": 49500,
+      "invalid_count": 500,
+      "attempt_count": 2
+    },
+    "products": 49500,
+    "errors": 500,
+    "distinctErrorRecords": 500
+  },
+  "completed": {
+    "id": "25632c83-1914-41ef-af2d-6d72f73c4fd8",
+    "originalFilename": "crash.csv",
+    "status": "COMPLETED",
+    "lastRecord": 50000,
+    "processedCount": 50000,
+    "validCount": 49500,
+    "invalidCount": 500,
+    "attemptCount": 2,
+    "leaseExpiresAt": null,
+    "failureSummary": null,
+    "createdAt": "2026-10-27T12:47:06.449641Z",
+    "startedAt": "2026-10-27T12:47:06.878170Z",
+    "updatedAt": "2026-10-27T12:47:27.302921Z",
+    "completedAt": "2026-10-27T12:47:27.302921Z",
+    "retryEligible": false
+  }
+}

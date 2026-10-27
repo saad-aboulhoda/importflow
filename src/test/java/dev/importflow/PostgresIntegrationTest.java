@@ -10,7 +10,8 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-@SpringBootTest(properties = {"importflow.worker-enabled=false", "importflow.batch-size=2"})
+@SpringBootTest(properties = {"importflow.worker-enabled=false", "importflow.batch-size=2",
+        "importflow.max-attempts=3", "importflow.lease-duration=30s"})
 @AutoConfigureMockMvc
 public abstract class PostgresIntegrationTest {
     private static final PostgreSQLContainer<?> POSTGRES;

@@ -6,30 +6,30 @@ Deliver verification and delivery as a runnable, verified part of ImportFlow, a 
 
 ## User stories
 
-- [ ] As a developer, I can run automated integration tests against PostgreSQL.
-- [ ] As a reviewer, I can reproduce the crash-recovery demonstration.
-- [ ] As a developer, I receive automated build and test results through CI.
-- [ ] As a reviewer, I can generate synthetic data and reproduce documented benchmarks.
-- [ ] As a reviewer, I can run the project using the README instructions.
+- [x] As a developer, I can run automated integration tests against PostgreSQL.
+- [x] As a reviewer, I can reproduce the crash-recovery demonstration.
+- [x] As a developer, I receive automated build and test results through CI.
+- [x] As a reviewer, I can generate synthetic data and reproduce documented benchmarks.
+- [x] As a reviewer, I can run the project using the README instructions.
 
 ## Technical implementation tasks
 
-- [ ] Run JUnit 5 and Testcontainers against PostgreSQL; allow explicitly configured dedicated external PostgreSQL for constrained hosts.
-- [ ] Add GitHub Actions Java 21 verify and Docker build with no silently skipped database tests.
-- [ ] Provide synthetic CSV generator, valid/invalid samples, reproducible crash procedure and measured-only benchmark procedure.
-- [ ] Document architecture, state transitions, API/session/CSRF examples, transaction boundaries, limitations and progress checklist.
-- [ ] Record actual verification environment/results and distinguish historical planned commit metadata from execution/issue dates.
+- [x] Run JUnit 5 and Testcontainers against PostgreSQL; allow explicitly configured dedicated external PostgreSQL for constrained hosts.
+- [x] Add GitHub Actions Java 21 verify and Docker build with no silently skipped database tests.
+- [x] Provide synthetic CSV generator, valid/invalid samples, reproducible crash procedure and measured-only benchmark procedure.
+- [x] Document architecture, state transitions, API/session/CSRF examples, transaction boundaries, limitations and progress checklist.
+- [x] Record actual verification environment/results and distinguish historical planned commit metadata from execution/issue dates.
 
 ## Observable acceptance criteria
 
-- [ ] Maven verify passes meaningful integration tests against real PostgreSQL.
-- [ ] Documented commands build/package and explain persistent volumes and dev-only credentials.
-- [ ] Crash procedure verifies checkpoint recovery, counts and error uniqueness.
-- [ ] No fabricated benchmark numbers; unrun Docker/CI/manual checks are explicitly marked pending.
+- [x] Maven verify passes meaningful integration tests against real PostgreSQL.
+- [x] Documented commands build/package and explain persistent volumes and dev-only credentials.
+- [x] Crash procedure verifies checkpoint recovery, counts and error uniqueness.
+- [x] No fabricated benchmark numbers; unrun Docker/CI/manual checks are explicitly marked pending.
 
 ## Required tests
 
-- [ ] Full Maven verify, synthetic generator checks, packaged runtime smoke, browser flow and Docker/CI verification when available.
+- [x] Full Maven verify, synthetic generator checks, packaged runtime smoke, browser flow and Docker/CI verification when available.
 
 ## Dependencies
 
