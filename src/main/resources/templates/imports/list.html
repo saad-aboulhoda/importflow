@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Imports · ImportFlow</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: nav}"></header><main>
+<h1>Product imports</h1><p>Upload a CSV and follow its committed progress.</p>
+<p class="notice error" role="alert" th:if="${error}" th:text="${error}"></p>
+<section class="card"><h2>Upload CSV</h2>
+<form th:action="@{/imports}" method="post" enctype="multipart/form-data">
+<label for="file">UTF-8 CSV file (maximum 100 MB by default)</label>
+<input id="file" type="file" name="file" accept=".csv,text/csv" required>
+<p class="muted">Required columns: <code>sku,name,price,stock</code>. Valid rows insert or update your products. Invalid values are reported separately.</p>
+<button type="submit">Start import</button></form></section>
+<h2>Import history</h2><p class="muted">Counts describe processed records, including repeated SKUs. A completed import can contain rejected rows.</p>
+<div class="table-scroll"><table><thead><tr><th>File / job</th><th>Status</th><th>Processed</th><th>Valid</th><th>Rejected</th><th>Created</th></tr></thead>
+<tbody><tr th:each="job : ${page.items}">
+<td><a th:href="@{/imports/{id}(id=${job.id})}" th:text="${job.originalFilename}">products.csv</a><small th:text="${job.id}"></small></td>
+<td th:text="${job.status}"></td><td th:text="${job.processedCount}"></td><td th:text="${job.validCount}"></td>
+<td><strong th:classappend="${job.invalidCount > 0} ? 'danger' : ''" th:text="${job.invalidCount}"></strong></td><td th:text="${job.createdAt}"></td>
+</tr><tr th:if="${#lists.isEmpty(page.items)}"><td colspan="6">No imports yet. Upload the first CSV above.</td></tr></tbody></table></div>
+<div class="pagination"><a th:if="${page.page > 0}" th:href="@{/imports(page=${page.page - 1},size=${page.size})}">Previous</a>
+<span th:text="|Page ${page.page + 1} · ${page.totalElements} imports|"></span>
+<a th:if="${page.hasNext}" th:href="@{/imports(page=${page.page + 1},size=${page.size})}">Next</a></div>
+</main></body></html>

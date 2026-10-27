@@ -1,0 +1,6 @@
+sku,name,price,stock
+SKU-001,Mechanical Keyboard,499.90,25
+SKU-BAD-PRICE,Too many decimals,12.345,10
+SKU-BAD-STOCK,Negative stock,10.00,-1
+,Missing SKU,0,1
+SKU-002,"Mouse, wireless",149.00,40
