@@ -1,5 +1,10 @@
 # ImportFlow: Reliable CSV Import Service
 
+[![Build and verify](https://github.com/saad-aboulhoda/importflow/actions/workflows/ci.yml/badge.svg)](https://github.com/saad-aboulhoda/importflow/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Testcontainers-336791)
+
 Large CSV imports can fail halfway through when an application crashes. ImportFlow processes product files in background batches and stores each batch's products, validation errors and checkpoint in one PostgreSQL transaction. After a restart, an interrupted job resumes from its last committed record without duplicating products or rejection records.
 
 Users can sign in, upload CSVs, track progress, search their products, download rejected-row reports and retry eligible failed imports. Earlier committed batches remain if a later batch fails.
@@ -45,3 +50,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 On Windows, use `.\mvnw.cmd verify` and `python`. Integration tests use real PostgreSQL through Testcontainers.
+
+## License
+
+[MIT](LICENSE)
